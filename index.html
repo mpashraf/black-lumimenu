@@ -112,7 +112,7 @@
     <div class="flex items-center justify-between gap-3">
       <div onclick="toggleCartModal()" class="cursor-pointer">
         <p class="text-[10px] text-gray-400 uppercase tracking-wider font-semibold" id="cart-item-count">0 items</p>
-        <p class="text-base font-extrabold text-stone-800" id="cart-total-price">AED 0.00</p>
+        <p class="text-base font-extrabold text-stone-800" id="cart-total-price">KWD 0.00</p>
       </div>
       <button onclick="toggleCartModal()" class="flex-1 bg-[#5c533c] hover:bg-[#4a4230] text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md transition-all text-sm">
         <span>Review Order & Checkout</span>
@@ -155,7 +155,7 @@
       <div class="border-t border-stone-100 pt-4 mt-3">
         <div class="flex justify-between items-center mb-3">
           <span class="text-xs text-stone-500 font-semibold uppercase">Total Amount:</span>
-          <span class="text-lg font-black text-stone-800" id="modal-total-price">AED 0.00</span>
+          <span class="text-lg font-black text-stone-800" id="modal-total-price">KWD 0.00</span>
         </div>
         <button onclick="sendOrderToWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-all text-sm">
           <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -171,7 +171,7 @@
   <script>
     // --- BUSINESS CONFIGURATION ---
     const WHATSAPP_NUMBER = "971500000000"; // Replace with your WhatsApp business number (with country code, no +)
-    const CURRENCY_SYMBOL = "AED";
+    const CURRENCY_SYMBOL = "KWD";
 
     // --- MENU CATEGORIES ---
     const MENU_CATEGORIES = [
