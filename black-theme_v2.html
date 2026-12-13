@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Black Lumi Kuwait - Digital Menu</title>
+  
+  <!-- Tailwind CSS & FontAwesome Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0E0E0E;
+      color: #FBF9F4;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .custom-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .category-active {
+      background-color: #D4AF37 !important;
+      color: #0E0E0E !important;
+      border-color: #D4AF37 !important;
+    }
+    .product-card {
+      background-color: #161616;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .product-card:active {
+      transform: scale(0.97);
+      border-color: #D4AF37;
+    }
+    .gold-glow {
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+    .drawer-bg {
+      background-color: #121212;
+      border-top: 2px solid #D4AF37;
+    }
+  </style>
+</head>
+<body class="max-w-md mx-auto min-h-screen bg-[#0E0E0E] flex flex-col relative pb-8 shadow-2xl">
+
+  <!-- Header Section -->
+  <header class="sticky top-0 z-30 bg-[#0E0E0E]/95 backdrop-blur-md border-b border-[#D4AF37]/20 shadow-lg">
+    <div class="px-5 py-4 flex flex-col items-center text-center">
+      <!-- Decorative Brand Icon -->
+    <div class="w-12 h-12 rounded-full border border-[#D4AF37] flex items-center justify-center bg-[#161616] mb-2 shadow-inner overflow-hidden">
+    <img
+        src="https://instagram.fohs1-1.fna.fbcdn.net/v/t51.82787-19/800449389_18096784055180148_779674350336964672_n.jpg?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=GG3jtS90my-h7UpAAEB4UdSw9dEKbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy43MTEuQzMifQ%3D%3D&_nc_ohc=sJtMmPwO7XgQ7kNvwGuICsu&_nc_oc=AdoHaF3fGTfW8KxqOsuDXs9ULsVCvRSo4oQpVwdOypGdEVucS2qa8TgUDzuSIeYDdUBDKwQ-5zKW7VmNDH2duyl1&_nc_zt=24&_nc_ht=instagram.fohs1-1.fna&_nc_gid=CHkob60umgYITtND1nnISw&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQVF8DbfSlO1tXILe3TKmHS8dk_vPX1fSs3qeYHYCfMZRg&oe=6B242314"
+        alt="Logo"
+        class="w-full h-full object-cover rounded-full"
+    />
+</div>
+      <h1 class="serif-title font-bold text-xl tracking-wider text-[#D4AF37] uppercase">Black Lumi</h1>
+      <p class="text-[10px] tracking-widest text-[#C29929] uppercase font-semibold flex items-center gap-1.5 mt-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse"></span> Authentic CharGrilled
+Premium Casual Dining
+      </p>
+    </div>
+
+    <!-- Search bar -->
+    <div class="px-4 pb-3">
+      <div class="relative flex items-center">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 text-[#D4AF37]/60 text-sm"></i>
+        <input type="text" id="search-input" oninput="filterMenu()" placeholder="Search salads, appetizers, grills..." class="w-full bg-[#161616] text-white pl-11 pr-4 py-3 rounded-xl text-xs border border-[#D4AF37]/20 focus:outline-none focus:border-[#D4AF37] transition-all placeholder-stone-500">
+      </div>
+    </div>
+
+    <!-- Category Filter Bar (7 Categories) -->
+    <div id="category-container" class="flex gap-2 overflow-x-auto px-4 pb-3.5 custom-scrollbar scroll-smooth">
+      <button onclick="selectCategory('all')" id="cat-all" class="category-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold tracking-wide border border-[#D4AF37]/30 transition-all category-active">
+        All Menu
+      </button>
+      <button onclick="selectCategory('salads')" id="cat-salads" class="category-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium tracking-wide border border-stone-800 bg-[#161616] text-stone-300 hover:text-white hover:border-[#D4AF37]/40 transition-all">
+        🥗 Salads
+      </button>
+      <button onclick="selectCategory('hot-appetizers')" id="cat-hot-appetizers" class="category-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium tracking-wide border border-stone-800 bg-[#161616] text-stone-300 hover:text-white hover:border-[#D4AF37]/40 transition-all">
+        🔥 Hot Appetizers
+      </button>
+      <button onclick="selectCategory('cold-appetizers')" id="cat-cold-appetizers" class="category-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium tracking-wide border border-stone-800 bg-[#161616] text-stone-300 hover:text-white hover:border-[#D4AF37]/40 transition-all">
+        🧆 Cold Appetizers
+      </button>
+      <button onclick="selectCategory('the-grills')" id="cat-the-grills" class="category-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium tracking-wide border border-stone-800 bg-[#161616] text-stone-300 hover:text-white hover:border-[#D4AF37]/40 transition-all">
+        🥩 The Grills
+      </button>
+      <button onclick="selectCategory('signature-plates')" id="cat-signature-plates" class="category-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium tracking-wide border border-stone-800 bg-[#161616] text-stone-300 hover:text-white hover:border-[#D4AF37]/40 transition-all">
+        🍽️ Signature Plates
+      </button>
+      <button onclick="selectCategory('cold-beverages')" id="cat-cold-beverages" class="category-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium tracking-wide border border-stone-800 bg-[#161616] text-stone-300 hover:text-white hover:border-[#D4AF37]/40 transition-all">
+        🥤 Cold Beverages
+      </button>
+      <button onclick="selectCategory('specials')" id="cat-specials" class="category-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium tracking-wide border border-stone-800 bg-[#161616] text-stone-300 hover:text-white hover:border-[#D4AF37]/40 transition-all">
+        ⭐ Specials
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu Feed -->
+  <main class="px-4 py-5 flex-1">
+    <div id="menu-items-grid" class="space-y-6">
+      <!-- Dynamic list generated by JS -->
+    </div>
+  </main>
+
+  <!-- Detailed Item Description Drawer -->
+  <div id="details-modal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-end justify-center transition-opacity duration-300">
+    <div id="details-sheet" class="drawer-bg w-full max-w-md rounded-t-3xl p-5 flex flex-col max-h-[85vh] transition-transform duration-300 translate-y-full text-[#FBF9F4]">
+      <!-- Drawer Handle -->
+      <div class="w-12 h-1 bg-stone-700 rounded-full mx-auto mb-4 cursor-pointer" onclick="closeDetailsModal()"></div>
+
+      <div class="flex items-center justify-between mb-4">
+        <span id="detail-category-badge" class="bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-full"></span>
+        <button onclick="closeDetailsModal()" class="w-8 h-8 bg-[#161616] border border-stone-800 hover:border-[#D4AF37]/40 rounded-full flex items-center justify-center text-stone-400 hover:text-white transition-colors">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Scrollable content -->
+      <div class="overflow-y-auto custom-scrollbar flex-1 pb-4">
+        <!-- Main Product Image -->
+        <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-4 bg-[#161616] border border-[#D4AF37]/10">
+          <img id="detail-image" src="" alt="" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Name & Price -->
+        <div class="flex justify-between items-start gap-3 mb-3">
+          <h2 id="detail-name" class="serif-title text-xl font-bold text-white tracking-wide leading-tight"></h2>
+          <span id="detail-price" class="serif-title text-lg font-bold text-[#D4AF37] whitespace-nowrap"></span>
+        </div>
+
+        <!-- Divider -->
+        <hr class="border-stone-800 my-4">
+
+        <!-- Full Description Section -->
+        <div>
+          <h4 class="text-[10px] font-bold text-[#C29929] uppercase tracking-widest mb-2">Description</h4>
+          <p id="detail-description" class="text-stone-300 text-sm leading-relaxed font-light"></p>
+        </div>
+      </div>
+
+      <!-- Bottom action: Close -->
+      <div class="pt-3 border-t border-stone-800">
+        <button onclick="closeDetailsModal()" class="w-full bg-[#D4AF37] hover:bg-[#C29929] text-stone-950 font-bold py-3.5 rounded-xl text-sm transition-all shadow-lg tracking-wide uppercase">
+          Back to Menu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CURRENCY_SYMBOL = "KWD";
+
+    const MENU_CATEGORIES = [
+      { id: "salads", name: "Salads", icon: "🥗" },
+      { id: "hot-appetizers", name: "Hot Appetizers", icon: "🔥" },
+      { id: "cold-appetizers", name: "Cold Appetizers", icon: "🧆" },
+      { id: "the-grills", name: "The Grills", icon: "🥩" },
+      { id: "signature-plates", name: "Signature Plates", icon: "🍽️" },
+      { id: "cold-beverages", name: "Cold Beverages", icon: "🥤" },
+      { id: "specials", name: "Specials", icon: "⭐" }
+    ];
+
+    const MENU_ITEMS = [
+      // SALADS
+      {
+        id: "sal-01",
+        category: "salads",
+        name: "Fattoush Salad",
+        description: "A vibrant mix of crispy lettuce, cucumber, tomato, red capsicum, radish, fresh parsley and mint, tossed with pomegranate seeds and crunchy fried bread, finished with our special dressing.",
+        price: 2.250,
+        image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "sal-02",
+        category: "salads",
+        name: "Lumi Caesar Salad",
+        description: "Crisp romaine lettuce tossed in our signature Caesar dressing, topped with marinated tender chicken breast, shaved parmesan, toasted pine nuts and a delicious touch of sumac.",
+        price: 2.750,
+        image: "https://drive.google.com/thumbnail?id=1haeN8U-RmtMm9BuDcIAmVcYiFfbQTC36&sz=w1000"
+      },
+      {
+        id: "sal-03",
+        category: "salads",
+        name: "Rocca Salad",
+        description: "Fresh, juicy arugula tossed with tomatoes, cucumber, white onion and sun-dried tomatoes, finished with Parmesan, pomegranate seeds and crunchy mixed nuts.",
+        price: 2.500,
+        image: "hhttps://drive.google.com/thumbnail?id=1VPuXQ8HEg623rbPLcEnEX4Y7CpWvReSj&sz=w1000"
+      },
+      {
+        id: "sal-04",
+        category: "salads",
+        name: "Shirazi Salad",
+        description: "A refreshing medley of ripe tomatoes, crisp cucumbers, red onion and fragrant fresh herbs, finished with extra virgin olive oil and lemon citrus dressing. Zesty, tasty and effortlessly delicious.",
+        price: 2.000,
+        image: "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=600&q=80"
+      },
+
+      // HOT APPETIZERS
+      {
+        id: "hot-01",
+        category: "hot-appetizers",
+        name: "Chicken Wings",
+        description: "Juicy chicken wings marinated with aromatic tandoori spices, grilled to perfection and finished with a sweet and savory sauce and fresh spring onion.",
+        price: 2.500,
+        image: "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "hot-02",
+        category: "hot-appetizers",
+        name: "Beef Strip Loaded Fries",
+        description: "Crispy French fries loaded with tender beef strips, creamy sweet mayo, pickles, jalapeños, homemade sauce and crispy fried onion.",
+        price: 3.250,
+        image: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "hot-03",
+        category: "hot-appetizers",
+        name: "Arayes",
+        description: "Warm Arabic pita bread stuffed with seasoned minced meat, melted cheese and fresh spring onion, baked until golden.",
+        price: 2.750,
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
+      },
+
+      // COLD APPETIZERS
+      {
+        id: "cold-01",
+        category: "cold-appetizers",
+        name: "Hummus",
+        description: "A smooth and creamy blend of chickpeas and tahini, seasoned with lemon and finished with olive oil.",
+        price: 1.750,
+        image: "https://images.unsplash.com/photo-1547058886-af77992d478c?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "cold-02",
+        category: "cold-appetizers",
+        name: "Baked Muhammara",
+        description: "A warm traditional dip of walnuts, roasted red peppers, olive oil and honey, topped with crispy flatbread.",
+        price: 2.250,
+        image: "https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "cold-03",
+        category: "cold-appetizers",
+        name: "Muhammara",
+        description: "Chunky roasted red bell peppers blended with toasted walnuts and breadcrumbs, balanced with pomegranate molasses, lemon juice and olive oil.",
+        price: 2.000,
+        image: "https://images.unsplash.com/photo-1626700051175-6518c4793f73?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "cold-04",
+        category: "cold-appetizers",
+        name: "Mutabal",
+        description: "Smoky roasted eggplant blended with yogurt, tahini and lemon for a smooth and tangy finish.",
+        price: 1.950,
+        image: "https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "cold-05",
+        category: "cold-appetizers",
+        name: "Famous Onion Mix",
+        description: "Thinly sliced red onions, sumac, parsley and lemon juice seasoning.",
+        price: 1.250,
+        image: "https://images.unsplash.com/photo-1580201092675-a0a6a6cafbb1?auto=format&fit=crop&w=600&q=80"
+      },
+
+      // THE GRILLS
+      {
+        id: "grill-01",
+        category: "the-grills",
+        name: "Yogurt Tikka",
+        description: "Tender beef tikka marinated in a rich blend of organic yogurt, tahini, fresh coriander, lemon juice and aromatic spices, grilled to perfection.",
+        price: 4.250,
+        image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "grill-02",
+        category: "the-grills",
+        name: "Sumac Kebab",
+        description: "Juicy ground beef blended with red bell pepper, onion, chili and fresh parsley, seasoned with aromatic spices, then finished with crunchy sumac.",
+        price: 4.000,
+        image: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "grill-03",
+        category: "the-grills",
+        name: "Khashkhash Kebab",
+        description: "Tender ground beef seasoned with aromatic spices, grilled to perfection and served on a bed of roasted tomato sauce.",
+        price: 4.250,
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "grill-04",
+        category: "the-grills",
+        name: "Steak Tikka",
+        description: "Juicy cuts of steak marinated in organic yogurt with lamb fat at its center for a rich, tender flavor, grilled to perfection.",
+        price: 4.250,
+        image: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "grill-05",
+        category: "the-grills",
+        name: "Tikha Lumi",
+        description: "Tender beef chunks marinated in our signature special Lumi paste and grilled to perfection.",
+        price: 4.250,
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "grill-06",
+        category: "the-grills",
+        name: "Kebab Roll",
+        description: "Seasoned ground beef kebab rolled and wrapped in soft tortilla bread, grilled until golden and crispy.",
+        price: 4.000,
+        image: "https://images.unsplash.com/photo-1626700051175-6518c4793f73?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "grill-07",
+        category: "the-grills",
+        name: "Tandoori Chicken",
+        description: "Tender boneless chicken marinated in organic yogurt, fresh lemon juice, olive oil, ginger and garlic, infused with aromatic blended spices, then grilled to perfection.",
+        price: 4.250,
+        image: "https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?auto=format&fit=crop&w=600&q=80"
+      },
+
+      // SIGNATURE PLATES
+      {
+        id: "sig-01",
+        category: "signature-plates",
+        name: "Lamb Chops",
+        description: "Grilled lamb chops served with French fries and creamy mushroom sauce.",
+        price: 5.750,
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "sig-02",
+        category: "signature-plates",
+        name: "Lumi Tenderloin Steak",
+        description: "Tender and succulent tenderloin steak seasoned with our signature Lumi paste and served with your choice of mashed potatoes or creamy spinach.",
+        price: 6.500,
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "sig-03",
+        category: "signature-plates",
+        name: "Grilled Chicken",
+        description: "Juicy whole/half chicken boneless served with savory lemon seasoning, grilled lemon and semi-dried cherry tomatoes, finished with Parmesan and dehydrated lemon.",
+        price: 4.750,
+        image: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=600&q=80"
+      },
+
+      // COLD BEVERAGES
+      {
+        id: "bev-01",
+        category: "cold-beverages",
+        name: "Soft Drinks",
+        description: "A selection of chilled soft drinks.",
+        price: 0.600,
+        image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80"
+      },
+
+      // SPECIALS
+      {
+        id: "spec-01",
+        category: "specials",
+        name: "Smash Kebab",
+        description: "Kebab.",
+        price: 4.500,
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: "spec-02",
+        category: "specials",
+        name: "Rice Platter",
+        description: "Special mixed grill and flavored rice sharing platter.",
+        price: 7.500,
+        image: "https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    let currentCategory = 'all';
+
+    window.onload = () => {
+      renderMenu();
+    };
+
+    function renderMenu(filteredItems = MENU_ITEMS) {
+      const container = document.getElementById("menu-items-grid");
+      container.innerHTML = "";
+
+      if (currentCategory === 'all' && !document.getElementById("search-input").value) {
+        MENU_CATEGORIES.forEach(cat => {
+          const catItems = MENU_ITEMS.filter(item => item.category === cat.id);
+          if (catItems.length === 0) return;
+
+          const catSection = document.createElement("div");
+          catSection.innerHTML = `
+            <div class="flex items-center gap-2 mb-4 mt-2 border-b border-stone-800 pb-2">
+              <span class="w-1 h-4 bg-[#D4AF37] rounded"></span>
+              <h2 class="serif-title text-sm font-bold text-[#D4AF37] uppercase tracking-wider">${cat.name}</h2>
+            </div>
+            <div class="space-y-4"></div>
+          `;
+          const itemsContainer = catSection.querySelector(".space-y-4");
+
+          catItems.forEach(item => itemsContainer.appendChild(createItemCard(item)));
+          container.appendChild(catSection);
+        });
+      } else {
+        const listWrapper = document.createElement("div");
+        listWrapper.className = "space-y-4";
+        filteredItems.forEach(item => {
+          listWrapper.appendChild(createItemCard(item));
+        });
+        container.appendChild(listWrapper);
+      }
+    }
+
+    function createItemCard(item) {
+      const card = document.createElement("div");
+      card.className = "product-card rounded-2xl overflow-hidden shadow-md flex flex-col cursor-pointer";
+      card.onclick = () => openItemDetails(item);
+
+      card.innerHTML = `
+        <div class="w-full aspect-[16/9] bg-stone-900 overflow-hidden border-b border-stone-800/60">
+          <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+        </div>
+        <div class="p-4 flex flex-col">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="serif-title font-bold text-white text-base tracking-wide leading-tight">${item.name}</h3>
+            <span class="serif-title text-sm font-bold text-[#D4AF37] whitespace-nowrap">${CURRENCY_SYMBOL} ${item.price.toFixed(3)}</span>
+          </div>
+          <p class="text-xs text-stone-400 mt-2 line-clamp-2 leading-relaxed font-light">${item.description}</p>
+        </div>
+      `;
+      return card;
+    }
+
+    function selectCategory(category) {
+      currentCategory = category;
+      document.querySelectorAll(".category-btn").forEach(btn => btn.classList.remove("category-active"));
+      document.getElementById(`cat-${category}`).classList.add("category-active");
+      filterMenu();
+    }
+
+    function filterMenu() {
+      const query = document.getElementById("search-input").value.toLowerCase();
+      let filtered = MENU_ITEMS;
+
+      if (currentCategory !== "all") {
+        filtered = filtered.filter(item => item.category === currentCategory);
+      }
+
+      if (query) {
+        filtered = filtered.filter(item => 
+          item.name.toLowerCase().includes(query) || 
+          item.description.toLowerCase().includes(query)
+        );
+      }
+
+      renderMenu(filtered);
+    }
+
+    function openItemDetails(item) {
+      const categoryObj = MENU_CATEGORIES.find(c => c.id === item.category);
+      const categoryName = categoryObj ? categoryObj.name : "Menu Item";
+
+      document.getElementById("detail-category-badge").innerText = categoryName;
+      document.getElementById("detail-image").src = item.image;
+      document.getElementById("detail-image").alt = item.name;
+      document.getElementById("detail-name").innerText = item.name;
+      document.getElementById("detail-price").innerText = `${CURRENCY_SYMBOL} ${item.price.toFixed(3)}`;
+      document.getElementById("detail-description").innerText = item.description;
+
+      const modal = document.getElementById("details-modal");
+      const sheet = document.getElementById("details-sheet");
+
+      modal.classList.remove("hidden");
+      setTimeout(() => sheet.classList.remove("translate-y-full"), 10);
+    }
+
+    function closeDetailsModal() {
+      const modal = document.getElementById("details-modal");
+      const sheet = document.getElementById("details-sheet");
+
+      sheet.classList.add("translate-y-full");
+      setTimeout(() => modal.classList.add("hidden"), 200);
+    }
+
+    // Close drawer when clicking outside the sheet
+    document.getElementById("details-modal").addEventListener("click", function(e) {
+      if (e.target === this) {
+        closeDetailsModal();
+      }
+    });
+  </script>
+</body>
+</html>
